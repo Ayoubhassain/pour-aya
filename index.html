@@ -3,53 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Vidéo 🎬</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@500;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<title>Vidéo</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@500;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
   html,body{height:100%;background:#000;overflow:hidden}
-  .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+  .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
   .screen.on{display:flex}
 
-  /* 1. faux lecteur vidéo */
-  #s1{background:#111;color:#fff;font-family:'Inter',sans-serif}
-  .player{width:100%;max-width:380px;aspect-ratio:9/12;background:#1c1c1c;border-radius:16px;display:flex;
-          flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative}
-  .play{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:34px}
-  .player p{margin-top:18px;color:#aaa;font-size:.95rem}
+  /* 1. Appât */
+  #s1{background:#0e0e0e;color:#fff;font-family:'Inter',sans-serif}
+  .player{width:100%;max-width:380px;aspect-ratio:9/13;background:#1a1a1a;border-radius:14px;display:flex;
+          flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+  .play{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:32px}
+  .player p{margin-top:16px;color:#999;font-size:.9rem}
 
-  /* 2. piratage */
-  #s2{background:#000;color:#0f0;font-family:'JetBrains Mono',monospace;justify-content:flex-start;align-items:stretch;text-align:left;padding:18px}
-  .alert{background:#d00;color:#fff;font-weight:700;text-align:center;padding:12px;border-radius:6px;font-size:1rem;
-         animation:blink .4s infinite;margin-bottom:14px}
-  @keyframes blink{50%{background:#600}}
-  #term{font-size:.82rem;line-height:1.55;white-space:pre-wrap;flex:1;overflow:hidden}
-  .red{color:#f44}.yel{color:#fd3}.wht{color:#fff}
-  .prog{margin-top:10px}
-  .pbar{height:14px;border:1px solid #0f0;margin-top:6px}
-  .pfill{height:100%;width:0;background:#0f0;transition:width .1s}
-  .glitch{animation:gl .15s infinite}
-  @keyframes gl{0%{transform:translate(0)}25%{transform:translate(-4px,2px);filter:hue-rotate(90deg)}
-                50%{transform:translate(3px,-3px)}75%{transform:translate(-2px,-1px);filter:invert(1)}}
+  /* 2. Piratage */
+  #s2{background:#000;color:#c8c8c8;font-family:'JetBrains Mono',monospace;justify-content:flex-start;align-items:stretch;text-align:left;padding:16px}
+  .skull{color:#e00;font-size:10px;line-height:1.05;white-space:pre;text-align:center;margin:4px 0 10px;text-shadow:0 0 8px #f00}
+  #term{font-size:.76rem;line-height:1.6;white-space:pre-wrap;flex:1;overflow:hidden}
+  .r{color:#ff3b3b}.g{color:#3bff6a}.w{color:#fff;font-weight:700}.d{color:#777}
+  .pbar{height:8px;background:#200;margin-top:4px}
+  .pfill{height:100%;width:0;background:#e00;box-shadow:0 0 8px #f00}
+  .glitch{animation:gl .12s infinite}
+  @keyframes gl{0%{transform:translate(0)}25%{transform:translate(-5px,2px);filter:hue-rotate(40deg)}
+                50%{transform:translate(4px,-3px)}75%{transform:translate(-2px,-1px);filter:invert(1)}}
+  .redflash{animation:rf .5s infinite}
+  @keyframes rf{50%{background:#300}}
 
-  /* 3. révélation */
+  /* 2b. Ultimatum */
+  #s2b{background:#000;color:#fff;font-family:'JetBrains Mono',monospace}
+  #s2b h2{color:#e00;font-size:1.1rem;letter-spacing:.08em;text-shadow:0 0 10px #f00}
+  #s2b p{color:#bbb;font-size:.85rem;line-height:1.6;margin-top:14px;max-width:340px}
+  .count{font-size:4.2rem;font-weight:700;color:#e00;margin:22px 0;text-shadow:0 0 18px #f00}
+  .fake{border:1px solid #e00;color:#e00;background:transparent;font:700 .9rem 'JetBrains Mono';padding:12px 20px;margin-top:6px;width:100%;max-width:320px;cursor:pointer}
+
+  /* 3. Révélation */
   #s3{background:#f3e9dd;color:#5a3a2a;font-family:'Inter',sans-serif}
   .card{background:#fffaf3;border-radius:18px;padding:26px 22px;max-width:360px;width:100%;box-shadow:0 14px 34px rgba(90,58,42,.2)}
-  .card .t{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#b88a63;letter-spacing:.05em}
-  .card h1{font-family:'Caveat',cursive;font-size:2.6rem;margin:10px 0;line-height:1.1}
+  .card h1{font-family:'Caveat',cursive;font-size:2.7rem;line-height:1.05}
+  .card .sub{margin:8px 0 14px;color:#b88a63}
   .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e0cdb8;font-size:.95rem}
   .row:last-of-type{border:none}
   .row b{font-weight:800}
-  button{margin-top:20px;border:none;background:#5a3a2a;color:#fffaf3;font:800 1.05rem 'Inter';padding:15px 26px;border-radius:30px;cursor:pointer;width:100%}
+  .ok{margin-top:20px;border:none;background:#5a3a2a;color:#fffaf3;font:800 1.05rem 'Inter';padding:15px 22px;border-radius:30px;cursor:pointer;width:100%}
   .h{position:fixed;bottom:-40px;pointer-events:none;animation:up linear forwards;z-index:9}
   @keyframes up{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
-  .flash{position:fixed;inset:0;background:#fff;z-index:50;pointer-events:none;animation:fl .5s forwards}
+  .flash{position:fixed;inset:0;background:#fff;z-index:50;pointer-events:none;animation:fl .6s forwards}
   @keyframes fl{to{opacity:0}}
 </style>
 </head>
 <body>
 
-<!-- 1. L'appât -->
 <section class="screen on" id="s1">
   <div class="player" id="player">
     <div class="play">▶</div>
@@ -57,102 +63,160 @@
   </div>
 </section>
 
-<!-- 2. Le "piratage" -->
 <section class="screen" id="s2">
-  <div class="alert">⚠️ ALERTE : APPAREIL PIRATÉ ⚠️</div>
+<div class="skull">     _______
+   .-'       '-.
+  /   _     _   \
+ |   (_)   (_)   |
+ |       ^       |
+  \   \_____/   /
+   '-._______.-'
+    |_|_|_|_|_|</div>
   <div id="term"></div>
-  <div class="prog" id="prog" style="display:none">
-    <span id="ptxt">Extraction des données… 0%</span>
-    <div class="pbar"><div class="pfill" id="pfill"></div></div>
-  </div>
 </section>
 
-<!-- 3. La révélation -->
+<section class="screen" id="s2b">
+  <h2>⚠ ACCÈS TOTAL OBTENU ⚠</h2>
+  <p>Tes photos, tes messages et tes contacts ont été copiés.<br>Ils seront envoyés à tous tes contacts à la fin du compte à rebours.</p>
+  <div class="count" id="count">00:15</div>
+  <button class="fake" id="fake1">ANNULER</button>
+  <button class="fake" id="fake2">ÉTEINDRE LE TÉLÉPHONE</button>
+</section>
+
 <section class="screen" id="s3">
   <div class="card">
-    <div class="t">RAPPORT DE PIRATAGE</div>
-    <h1>Désolé Aya 😏</h1>
-    <div class="row"><span>Données volées</span><b>Ton cœur ❤️</b></div>
-    <div class="row"><span>Pirate</span><b>Ayoub</b></div>
-    <div class="row"><span>Durée</span><b>Pour toujours</b></div>
-    <div class="row"><span>Rançon</span><b>Un bisou 💋</b></div>
-    <button id="pay">Payer la rançon 💋</button>
+    <h1>Tnffssi a Aya 😂</h1>
+    <p class="sub">Ana li kont 😏 walou ma tpirata</p>
+    <div class="row"><span>Chno tsr9</span><b>Galbek ❤️</b></div>
+    <div class="row"><span>Chkoun sr9o</span><b>Ayoub</b></div>
+    <div class="row"><span>7tal imta</span><b>Dima w bla nihaya</b></div>
+    <div class="row"><span>Chno khassek tkhallsi</span><b>Bousa 💋</b></div>
+    <button class="ok" id="pay">Khallsi 💋</button>
   </div>
 </section>
 
 <script>
-/* ✏️ Les lignes du terminal — modifie/ajoute ce que tu veux */
-const LIGNES = [
-  ["> Connexion au téléphone d'Aya…", ""],
-  ["> Connexion établie ✔", "wht"],
-  ["> Accès à la galerie…", ""],
-  ["  3 482 selfies trouvés", "yel"],
-  ["  Tous magnifiques. Analyse impossible.", "yel"],
-  ["> Lecture des messages…", ""],
-  ["  Nombre de \"hhhhhh\" : 12 908", "yel"],
-  ["> Accès à l'historique de recherche…", ""],
-  ["  \"comment supporter mon copain\"", "red"],
-  ["  \"pourquoi il est si beau\"", "red"],
-  ["> Recherche du fichier principal…", ""],
-  ["  FICHIER TROUVÉ : coeur.exe", "wht"],
-  ["> Téléchargement de coeur.exe…", ""]
-];
-
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const vib = p => navigator.vibrate && navigator.vibrate(p);
+const show = id => document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id));
 
-function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id)); }
+/* ---- infos réelles du téléphone (restent sur l'appareil) ---- */
+function device(){
+  const ua = navigator.userAgent;
+  if(/iPhone/.test(ua)) return "iPhone · iOS " + ((ua.match(/OS (\d+)_(\d+)/)||[]).slice(1).join(".") || "");
+  if(/iPad/.test(ua)) return "iPad";
+  if(/Android/.test(ua)){
+    const m = ua.match(/Android [\d.]+; ([^;)]+)/);
+    return "Android · " + (m ? m[1].trim() : "appareil inconnu");
+  }
+  if(/Mac/.test(ua)) return "Mac";
+  if(/Windows/.test(ua)) return "PC Windows";
+  return "Appareil inconnu";
+}
+const rnd = n => Math.floor(Math.random()*n);
+const fakeIP = `${80+rnd(120)}.${rnd(255)}.${rnd(255)}.${rnd(255)}`;
+const hex = n => [...Array(n)].map(()=>"0123456789abcdef"[rnd(16)]).join("");
+
+/* ---- son d'alarme ---- */
+let actx;
+function beep(freq=880, dur=.15, vol=.15){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "square"; o.frequency.value = freq; g.gain.value = vol;
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+dur);
+  }catch(e){}
+}
+
+async function line(txt, cls="", speed=12){
+  const d = document.createElement("div"); if(cls) d.className = cls;
+  $("term").appendChild(d);
+  for(let i=0;i<=txt.length;i++){ d.textContent = txt.slice(0,i); if(i%3===0) await sleep(speed); }
+  $("term").scrollTop = 1e9;
+  return d;
+}
+async function bar(label, ms){
+  const d = await line(label + " 0%", "d");
+  const b = document.createElement("div"); b.className="pbar"; b.innerHTML='<div class="pfill"></div>';
+  $("term").appendChild(b);
+  const f = b.firstChild;
+  for(let p=0;p<=100;p+=2){ f.style.width=p+"%"; d.textContent = `${label} ${p}%`; await sleep(ms/50); }
+  d.className = "g"; d.textContent = `${label} 100% ✔`;
+}
 
 $("player").addEventListener("click", async ()=>{
-  try{ document.documentElement.requestFullscreen && await document.documentElement.requestFullscreen(); }catch(e){}
+  try{ await document.documentElement.requestFullscreen(); }catch(e){}
   show("s2");
-  vib([200,100,200,100,400]);
+  beep(220,.4,.2); vib([300,100,300]);
   await hack();
 });
 
-async function typeLine(txt, cls){
-  const line = document.createElement("div");
-  if(cls) line.className = cls;
-  $("term").appendChild(line);
-  for(let i=0;i<=txt.length;i++){ line.textContent = txt.slice(0,i); await sleep(22); }
-  await sleep(350);
+async function hack(){
+  const s = $("s2");
+  let batt = "—";
+  try{ const b = await navigator.getBattery(); batt = Math.round(b.level*100)+"%"; }catch(e){}
+  const now = new Date().toLocaleTimeString("fr-FR");
+
+  await line(`root@x0r:~# ./inject --target ${fakeIP}`, "w");
+  await sleep(500);
+  await line(`[+] Cible détectée`, "r");
+  await line(`    Appareil  : ${device()}`, "w");
+  await line(`    Écran     : ${screen.width}x${screen.height}`, "w");
+  await line(`    Batterie  : ${batt}`, "w");
+  await line(`    Heure     : ${now}`, "w");
+  await line(`    Langue    : ${navigator.language}`, "w");
+  beep(660); vib(80);
+  await sleep(600);
+  await line(`[*] Contournement du pare-feu…`);
+  s.classList.add("glitch"); await sleep(300); s.classList.remove("glitch");
+  await line(`    session 0x${hex(8)} ouverte`, "d");
+  await bar("[*] Accès à la galerie…", 1600);
+  beep(880); vib(60);
+  await bar("[*] Copie des messages…", 1600);
+  beep(880); vib(60);
+  await bar("[*] Récupération des contacts…", 1400);
+  await line(`[*] Activation de la caméra frontale…`, "r");
+  s.classList.add("glitch","redflash"); beep(300,.3,.2); vib([200,80,200]);
+  await sleep(900);
+  s.classList.remove("glitch");
+  for(let i=0;i<6;i++) await line(`    ${hex(32)}`, "d", 2);
+  await line(`[!] CONTRÔLE TOTAL DE L'APPAREIL`, "r");
+  await sleep(900);
+
+  // ultimatum
+  s.classList.remove("redflash");
+  show("s2b");
+  let t = 15;
+  const fake = ()=>{ beep(200,.2,.25); vib(150); $("s2b").classList.add("glitch"); setTimeout(()=>$("s2b").classList.remove("glitch"),250); };
+  $("fake1").onclick = fake; $("fake2").onclick = fake;
+  const tick = setInterval(()=>{
+    t--;
+    $("count").textContent = "00:" + String(t).padStart(2,"0");
+    beep(t<=5 ? 1000 : 700, .08, .15); vib(50);
+    if(t <= 5) $("s2b").classList.add("redflash");
+    if(t <= 0){ clearInterval(tick); reveal(); }
+  }, 1000);
 }
 
-async function hack(){
-  const body = $("s2");
-  for(const [txt,cls] of LIGNES){
-    await typeLine(txt, cls);
-    if(Math.random()<.35){ body.classList.add("glitch"); vib(80); await sleep(220); body.classList.remove("glitch"); }
-  }
-  // barre de progression
-  $("prog").style.display = "block";
-  for(let p=0;p<=100;p++){
-    $("pfill").style.width = p+"%";
-    $("ptxt").textContent = `Extraction de coeur.exe… ${p}%`;
-    await sleep(p>85 ? 70 : 25);
-  }
-  // gros bug final
-  body.classList.add("glitch"); vib([100,50,100,50,300]);
-  await sleep(1200);
+async function reveal(){
+  $("s2b").classList.add("glitch"); vib([100,50,100,50,400]); beep(150,.5,.25);
+  await sleep(1000);
   const f = document.createElement("div"); f.className="flash"; document.body.appendChild(f);
-  setTimeout(()=>f.remove(),600);
+  setTimeout(()=>f.remove(),700);
   show("s3");
 }
 
 $("pay").addEventListener("click", ()=>{
-  $("pay").textContent = "Paiement reçu ✔ Ton cœur reste chez moi quand même 😌";
-  $("pay").disabled = true;
-  vib(60);
+  $("pay").textContent = "Wslatni ✔ walakin galbek ghadi yb9a 3ndi 😌";
+  $("pay").disabled = true; vib(60);
   for(let i=0;i<80;i++) setTimeout(()=>{
-    const h = document.createElement("div");
-    h.className="h";
+    const h = document.createElement("div"); h.className="h";
     h.textContent = ["❤️","🤎","💋","✨"][i%4];
     h.style.left = Math.random()*100+"vw";
     h.style.fontSize = (18+Math.random()*26)+"px";
     h.style.animationDuration = (3+Math.random()*3)+"s";
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),6500);
+    document.body.appendChild(h); setTimeout(()=>h.remove(),6500);
   }, i*60);
 });
 </script>
