@@ -1,267 +1,160 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu me pardonnes ?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vidéo 🎬</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@500;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* Une seule scène centrée : la question, deux boutons, puis l'écran de réponse. Look unique, rose poudré (thème fixe). */
-:root {
-  --bg: #fbe9ee;
-  --bg-deep: #f6d3dd;
-  --ink: #4a1f2e;
-  --ink-soft: #8a5566;
-  --heart: #e0405f;
-  --heart-dark: #b82d49;
-  --card: #fff7f9;
-  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color-scheme: light;
-}
-html, body { height: 100%; }
-[hidden] { display: none !important; }
-body {
-  margin: 0;
-  font-size: 14px;
-  background: radial-gradient(circle at 50% 30%, var(--card) 0%, var(--bg) 55%, var(--bg-deep) 100%);
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  padding-inline: 16px;
-  overflow: hidden;
-}
-#hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-main {
-  position: relative; z-index: 1;
-  height: 100%;
-  display: grid; place-items: center;
-}
-.scene {
-  width: min(100%, 520px);
-  text-align: center;
-  display: grid; gap: 28px;
-}
-.kicker {
-  font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--ink-soft); font-weight: 500;
-}
-h1 {
-  font-family: var(--font-hand); font-weight: 700;
-  font-size: clamp(3.2rem, 14vw, 5.5rem); line-height: 0.95;
-  margin: 0; text-wrap: balance;
-}
-h1 .name { color: var(--heart); }
-.big-heart {
-  width: 92px; height: 92px; margin-inline: auto;
-  animation: beat 1.3s ease-in-out infinite;
-}
-@keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(0.98); } 45% { transform: scale(1.08); } }
-.stage {
-  position: relative;
-  height: 150px;
-  display: flex; align-items: center; justify-content: center; gap: 20px;
-}
-button {
-  font-family: var(--font-body); font-weight: 700; font-size: 1.15rem;
-  border: 0; border-radius: 999px; cursor: pointer;
-  padding: 14px 34px;
-  transition: transform 0.25s ease, background 0.2s ease, font-size 0.25s ease;
-  touch-action: manipulation;
-}
-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-#yes { background: var(--heart); color: #fff; box-shadow: 0 8px 22px -8px var(--heart-dark); }
-#yes:hover { background: var(--heart-dark); }
-#no { background: var(--card); color: var(--ink); border: 2px solid var(--bg-deep); }
-#no.loose { position: absolute; transition: left 0.18s ease, top 0.18s ease; }
-.hint { min-height: 1.6em; font-family: var(--font-hand); font-size: 1.7rem; color: var(--ink-soft); margin: 0; }
-.answer h1 { font-size: clamp(3rem, 13vw, 5rem); }
-.letter {
-  background: var(--card);
-  border-radius: 18px;
-  padding: 24px 22px;
-  font-size: 1.05rem; line-height: 1.6;
-  box-shadow: 0 18px 40px -24px rgba(74, 31, 46, 0.45);
-  text-align: left;
-}
-.letter p { margin: 0 0 0.8em; }
-.best { margin: -14px 0 0; font-family: var(--font-hand); font-size: clamp(1.9rem, 8vw, 2.6rem); color: var(--heart); }
-.letter .love { font-family: var(--font-hand); font-size: 2.2rem; color: var(--heart); text-align: center; margin: 0.2em 0 0.4em; animation: beat 1.3s ease-in-out infinite; }
-.answer:not([hidden]) > * { animation: rise 0.6s ease both; }
-.answer > *:nth-child(2) { animation-delay: 0.1s; }
-.answer > *:nth-child(3) { animation-delay: 0.35s; }
-.answer > *:nth-child(4) { animation-delay: 0.6s; }
-.answer > *:nth-child(5) { animation-delay: 0.9s; }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.letter p:last-child { margin: 0; font-family: var(--font-hand); font-size: 1.7rem; color: var(--heart); text-align: right; }
-.again { background: transparent; color: var(--ink-soft); font-weight: 500; font-size: 0.95rem; padding: 8px 16px; text-decoration: underline; }
-@media (prefers-reduced-motion: reduce) {
-  .big-heart, .letter .love, .answer:not([hidden]) > * { animation: none; }
-  button, #no.loose { transition: none; }
-}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{height:100%;background:#000;overflow:hidden}
+  .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+  .screen.on{display:flex}
+
+  /* 1. faux lecteur vidéo */
+  #s1{background:#111;color:#fff;font-family:'Inter',sans-serif}
+  .player{width:100%;max-width:380px;aspect-ratio:9/12;background:#1c1c1c;border-radius:16px;display:flex;
+          flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative}
+  .play{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:34px}
+  .player p{margin-top:18px;color:#aaa;font-size:.95rem}
+
+  /* 2. piratage */
+  #s2{background:#000;color:#0f0;font-family:'JetBrains Mono',monospace;justify-content:flex-start;align-items:stretch;text-align:left;padding:18px}
+  .alert{background:#d00;color:#fff;font-weight:700;text-align:center;padding:12px;border-radius:6px;font-size:1rem;
+         animation:blink .4s infinite;margin-bottom:14px}
+  @keyframes blink{50%{background:#600}}
+  #term{font-size:.82rem;line-height:1.55;white-space:pre-wrap;flex:1;overflow:hidden}
+  .red{color:#f44}.yel{color:#fd3}.wht{color:#fff}
+  .prog{margin-top:10px}
+  .pbar{height:14px;border:1px solid #0f0;margin-top:6px}
+  .pfill{height:100%;width:0;background:#0f0;transition:width .1s}
+  .glitch{animation:gl .15s infinite}
+  @keyframes gl{0%{transform:translate(0)}25%{transform:translate(-4px,2px);filter:hue-rotate(90deg)}
+                50%{transform:translate(3px,-3px)}75%{transform:translate(-2px,-1px);filter:invert(1)}}
+
+  /* 3. révélation */
+  #s3{background:#f3e9dd;color:#5a3a2a;font-family:'Inter',sans-serif}
+  .card{background:#fffaf3;border-radius:18px;padding:26px 22px;max-width:360px;width:100%;box-shadow:0 14px 34px rgba(90,58,42,.2)}
+  .card .t{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#b88a63;letter-spacing:.05em}
+  .card h1{font-family:'Caveat',cursive;font-size:2.6rem;margin:10px 0;line-height:1.1}
+  .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e0cdb8;font-size:.95rem}
+  .row:last-of-type{border:none}
+  .row b{font-weight:800}
+  button{margin-top:20px;border:none;background:#5a3a2a;color:#fffaf3;font:800 1.05rem 'Inter';padding:15px 26px;border-radius:30px;cursor:pointer;width:100%}
+  .h{position:fixed;bottom:-40px;pointer-events:none;animation:up linear forwards;z-index:9}
+  @keyframes up{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+  .flash{position:fixed;inset:0;background:#fff;z-index:50;pointer-events:none;animation:fl .5s forwards}
+  @keyframes fl{to{opacity:0}}
 </style>
 </head>
 <body>
 
-<canvas id="hearts" aria-hidden="true"></canvas>
+<!-- 1. L'appât -->
+<section class="screen on" id="s1">
+  <div class="player" id="player">
+    <div class="play">▶</div>
+    <p>Appuie pour voir la vidéo</p>
+  </div>
+</section>
 
-<main>
-  <section class="scene" id="question">
-    <svg class="big-heart" viewBox="0 0 32 29" aria-hidden="true"><path fill="#e0405f" d="M16 28.5S1 19.3 1 9.2C1 4.6 4.6 1 9 1c2.9 0 5.4 1.6 7 4 1.6-2.4 4.1-4 7-4 4.4 0 8 3.6 8 8.2 0 10.1-15 19.3-15 19.3z"/></svg>
-    <p class="kicker">Ayoub est désolé</p>
-    <h1><span class="name" id="name-q">Aya</span>, tu me pardonnes&nbsp;?</h1>
-    <div class="stage" id="stage">
-      <button id="yes" type="button">Oui</button>
-      <button id="no" type="button">Non</button>
-    </div>
-    <p class="hint" id="hint" aria-live="polite"></p>
-  </section>
+<!-- 2. Le "piratage" -->
+<section class="screen" id="s2">
+  <div class="alert">⚠️ ALERTE : APPAREIL PIRATÉ ⚠️</div>
+  <div id="term"></div>
+  <div class="prog" id="prog" style="display:none">
+    <span id="ptxt">Extraction des données… 0%</span>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+  </div>
+</section>
 
-  <section class="scene answer" id="answer" hidden>
-    <svg class="big-heart" viewBox="0 0 32 29" aria-hidden="true"><path fill="#e0405f" d="M16 28.5S1 19.3 1 9.2C1 4.6 4.6 1 9 1c2.9 0 5.4 1.6 7 4 1.6-2.4 4.1-4 7-4 4.4 0 8 3.6 8 8.2 0 10.1-15 19.3-15 19.3z"/></svg>
-    <h1>Merci, Aya&nbsp;!</h1>
-    <p class="best">La meilleure femme du monde</p>
-    <div class="letter">
-      <p>Merci de me pardonner. Je suis vraiment désolé, tu comptes énormément pour moi et je ne veux jamais te faire de peine.</p>
-      <p>Tu es la plus belle chose qui me soit arrivée. Je t'aime, aujourd'hui, demain et tous les jours d'après.</p>
-      <p class="love">Je t'aime ❤</p>
-      <p id="signature">Ayoub</p>
-    </div>
-    <button class="again" id="again" type="button">Recommencer</button>
-  </section>
-</main>
+<!-- 3. La révélation -->
+<section class="screen" id="s3">
+  <div class="card">
+    <div class="t">RAPPORT DE PIRATAGE</div>
+    <h1>Désolé Aya 😏</h1>
+    <div class="row"><span>Données volées</span><b>Ton cœur ❤️</b></div>
+    <div class="row"><span>Pirate</span><b>Ayoub</b></div>
+    <div class="row"><span>Durée</span><b>Pour toujours</b></div>
+    <div class="row"><span>Rançon</span><b>Un bisou 💋</b></div>
+    <button id="pay">Payer la rançon 💋</button>
+  </div>
+</section>
 
 <script>
-// ---- À personnaliser ----
-const SON_PRENOM = "Aya";
-const TA_SIGNATURE = "Ayoub";
-// -------------------------
-
-document.getElementById("name-q").textContent = SON_PRENOM;
-document.getElementById("signature").textContent = TA_SIGNATURE;
-
-const stage = document.getElementById("stage");
-const yes = document.getElementById("yes");
-const no = document.getElementById("no");
-const hint = document.getElementById("hint");
-const question = document.getElementById("question");
-const answer = document.getElementById("answer");
-const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const phrases = [
-  "S'il te plaît…",
-  "Je suis vraiment désolé",
-  "Ce bouton ne marche pas",
-  "Essaie l'autre !",
-  "Pardon, pardon, pardon",
-  "Le « Oui » est juste à côté",
-  "Je ne lâcherai pas",
+/* ✏️ Les lignes du terminal — modifie/ajoute ce que tu veux */
+const LIGNES = [
+  ["> Connexion au téléphone d'Aya…", ""],
+  ["> Connexion établie ✔", "wht"],
+  ["> Accès à la galerie…", ""],
+  ["  3 482 selfies trouvés", "yel"],
+  ["  Tous magnifiques. Analyse impossible.", "yel"],
+  ["> Lecture des messages…", ""],
+  ["  Nombre de \"hhhhhh\" : 12 908", "yel"],
+  ["> Accès à l'historique de recherche…", ""],
+  ["  \"comment supporter mon copain\"", "red"],
+  ["  \"pourquoi il est si beau\"", "red"],
+  ["> Recherche du fichier principal…", ""],
+  ["  FICHIER TROUVÉ : coeur.exe", "wht"],
+  ["> Téléchargement de coeur.exe…", ""]
 ];
-let tries = 0;
 
-function dodge(e) {
-  if (e) e.preventDefault();
-  const s = stage.getBoundingClientRect();
-  if (!no.classList.contains("loose")) {
-    const b = no.getBoundingClientRect();
-    no.style.left = (b.left - s.left) + "px";
-    no.style.top = (b.top - s.top) + "px";
-    no.classList.add("loose");
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const vib = p => navigator.vibrate && navigator.vibrate(p);
+
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id)); }
+
+$("player").addEventListener("click", async ()=>{
+  try{ document.documentElement.requestFullscreen && await document.documentElement.requestFullscreen(); }catch(e){}
+  show("s2");
+  vib([200,100,200,100,400]);
+  await hack();
+});
+
+async function typeLine(txt, cls){
+  const line = document.createElement("div");
+  if(cls) line.className = cls;
+  $("term").appendChild(line);
+  for(let i=0;i<=txt.length;i++){ line.textContent = txt.slice(0,i); await sleep(22); }
+  await sleep(350);
+}
+
+async function hack(){
+  const body = $("s2");
+  for(const [txt,cls] of LIGNES){
+    await typeLine(txt, cls);
+    if(Math.random()<.35){ body.classList.add("glitch"); vib(80); await sleep(220); body.classList.remove("glitch"); }
   }
-  const bw = no.offsetWidth, bh = no.offsetHeight;
-  const y = yes.getBoundingClientRect();
-  let x, top, guard = 0;
-  do {
-    x = Math.random() * Math.max(0, s.width - bw);
-    top = Math.random() * Math.max(0, s.height - bh);
-    guard++;
-  } while (guard < 30 && overlaps(x + s.left, top + s.top, bw, bh, y));
-  no.style.left = x + "px";
-  no.style.top = top + "px";
-
-  hint.textContent = phrases[tries % phrases.length];
-  tries++;
-  const scale = Math.min(1 + tries * 0.12, 1.9);
-  yes.style.transform = "scale(" + scale + ")";
-}
-function overlaps(x, y, w, h, r) {
-  const pad = 24;
-  return !(x + w + pad < r.left || x - pad > r.right || y + h + pad < r.top || y - pad > r.bottom);
+  // barre de progression
+  $("prog").style.display = "block";
+  for(let p=0;p<=100;p++){
+    $("pfill").style.width = p+"%";
+    $("ptxt").textContent = `Extraction de coeur.exe… ${p}%`;
+    await sleep(p>85 ? 70 : 25);
+  }
+  // gros bug final
+  body.classList.add("glitch"); vib([100,50,100,50,300]);
+  await sleep(1200);
+  const f = document.createElement("div"); f.className="flash"; document.body.appendChild(f);
+  setTimeout(()=>f.remove(),600);
+  show("s3");
 }
 
-no.addEventListener("pointerenter", dodge);
-no.addEventListener("pointerdown", dodge);
-no.addEventListener("click", dodge);
-no.addEventListener("focus", () => dodge());
-
-yes.addEventListener("click", () => {
-  question.hidden = true;
-  answer.hidden = false;
-  burst();
+$("pay").addEventListener("click", ()=>{
+  $("pay").textContent = "Paiement reçu ✔ Ton cœur reste chez moi quand même 😌";
+  $("pay").disabled = true;
+  vib(60);
+  for(let i=0;i<80;i++) setTimeout(()=>{
+    const h = document.createElement("div");
+    h.className="h";
+    h.textContent = ["❤️","🤎","💋","✨"][i%4];
+    h.style.left = Math.random()*100+"vw";
+    h.style.fontSize = (18+Math.random()*26)+"px";
+    h.style.animationDuration = (3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6500);
+  }, i*60);
 });
-document.getElementById("again").addEventListener("click", () => {
-  answer.hidden = true;
-  question.hidden = false;
-  tries = 0;
-  hint.textContent = "";
-  yes.style.transform = "";
-  no.classList.remove("loose");
-  no.style.left = no.style.top = "";
-  stopHearts();
-});
-
-// ---- Pluie de cœurs ----
-const canvas = document.getElementById("hearts");
-const ctx = canvas.getContext("2d");
-let hearts = [], raf = 0;
-function resize() {
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-addEventListener("resize", resize); resize();
-function drawHeart(x, y, s, a, color) {
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(s / 32, s / 32);
-  ctx.beginPath();
-  ctx.moveTo(16, 28.5);
-  ctx.bezierCurveTo(16, 28.5, 1, 19.3, 1, 9.2);
-  ctx.bezierCurveTo(1, 4.6, 4.6, 1, 9, 1);
-  ctx.bezierCurveTo(11.9, 1, 14.4, 2.6, 16, 5);
-  ctx.bezierCurveTo(17.6, 2.6, 20.1, 1, 23, 1);
-  ctx.bezierCurveTo(27.4, 1, 31, 4.6, 31, 9.2);
-  ctx.bezierCurveTo(31, 19.3, 16, 28.5, 16, 28.5);
-  ctx.fillStyle = color; ctx.fill(); ctx.restore();
-}
-function burst() {
-  if (reduce) return;
-  const colors = ["#e0405f", "#f07a93", "#b82d49", "#f4a6b8"];
-  hearts = Array.from({ length: 70 }, () => ({
-    x: Math.random() * innerWidth,
-    y: -20 - Math.random() * innerHeight,
-    s: 12 + Math.random() * 22,
-    v: 1.2 + Math.random() * 2.2,
-    d: (Math.random() - 0.5) * 0.8,
-    a: 0.6 + Math.random() * 0.4,
-    c: colors[Math.floor(Math.random() * colors.length)],
-  }));
-  cancelAnimationFrame(raf);
-  const tick = () => {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    let alive = 0;
-    for (const h of hearts) {
-      h.y += h.v; h.x += h.d;
-      if (h.y > innerHeight + 40) { h.y = -30; h.x = Math.random() * innerWidth; }
-      alive++;
-      drawHeart(h.x, h.y, h.s, h.a, h.c);
-    }
-    if (alive) raf = requestAnimationFrame(tick);
-  };
-  tick();
-}
-function stopHearts() { cancelAnimationFrame(raf); ctx.clearRect(0, 0, innerWidth, innerHeight); }
 </script>
-
 </body>
 </html>
